@@ -1,0 +1,5 @@
+go 1.21
+
+use(
+    C:/Users/Acer/Downloads/CSC460_lab/lab1/godb
+)

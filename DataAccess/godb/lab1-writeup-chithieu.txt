@@ -1,0 +1,58 @@
+Lab 1 Write Up
+For me, this is a report of all bugs I have met with this lab
+1. Bug: Built-in error
+Users are encountering an issue where the Go compiler throws an error stating that the module is not included in the workspace, specifically when trying to run tests on files located in the module.
+I got this lab really randomly. 2 days before due day, all my become so clear with no error and when I turn it in, it has built in issue that I have no ideas how did it begin.
+- The error should look like this:
+“This file is within module "..\\..\\..\\..\\go-db-lab-2024-fall\\godb", which is not included in your workspace.”
+- What users/students will see is:
+ Users cannot run tests or execute code files that are part of the godb module.
+The error persists even after creating a go.work file.
+Typical commands like go run, go test, or go build fail due to unresolved module paths.
+- There some suggestions for this bug that I have tried from stackoverflow are:
+Implement go.work file for the project
+Check the go.work File:
+* Open the go.work file and verify that it correctly references all necessary modules. The paths in the go.work file should be absolute paths or correctly set relative paths to the modules being included.
+Example of a correctly formatted go.work file:
+go 1.21 // or your installed Go version (mine is 21)
+use (
+    ./path/to/module1
+)
+Reinitialize the Workspace:
+* If the go.work file is problematic, consider deleting it and reinitializing the workspace. You can use the command:
+go work init
+* After this, manually add the required modules back to the go.work file using:
+go work use <module-path>
+Absolute Paths:
+* Ensure that the paths in the go.work file use absolute paths to avoid any issues with relative path resolution. This is especially important if the project is nested deep within directories.
+Directory Structure:
+* Check the directory structure of the cloned project. Ensure that the directories and module paths match the expected structure defined in the go.mod files. If files are misplaced, reorganizing them might help.
+Environment Setup:
+* Verify your Go environment settings with go env. Make sure that the GOPATH, GOROOT, and other relevant environment variables are correctly configured.
+Using go mod tidy:
+* Run go mod tidy in your project directory to clean up the module dependencies and ensure that all necessary modules are resolved.
+Surprisingly it worked for 30 minutes and then when I rested my computer, it returns back to this issues
+- Evaluation:
+I know this is not a good ideas but some cases, for the gradescope, it would be great if I could test my required/ excerices function only so I would have a little more time to fix these errors because actually right now I am doubting on computer set up which cause this issues so I am planning to borrow computer from library to give it a try
+
+2. Bug: package is not recognize/ project doesn’t compile
+Follow up to that the bug above, after I though go.work was fixed but it hadn’t so package is not found. For me, it more like VSCode doesn’t recognize my file and can not compile together. The most recognize is that all structure and function don’t declared in other files.
+Users encounter an error message stating "No packages found for open file" when attempting to run or execute files in their Go project. This issue can arise in integrated development environments (IDEs) or when using command-line tools, and it prevents users from running their Go applications or tests.
+
+
+The error message typically appears when trying to run a Go file directly from the IDE or terminal, indicating that the Go toolchain cannot find the relevant package for the specified file.
+Here are some suggested solutions but seems not really promising:
+Check and Update the go.mod File:
+* Ensure that the go.mod file exists in the root directory of your module and that it correctly specifies the module name and any dependencies. You can initialize or update it using:
+go mod init <module-name>
+go mod tidy
+Verify Directory Structure:
+* Ensure that the Go files are located under the module directory as specified in the go.mod file. 
+Use Absolute Imports:
+* Check that your import statements use the correct package paths. Instead of using relative imports, use absolute imports based on the module name defined in the go.mod file.
+Clean Up the Workspace:
+* If you have recently moved files or directories, it may help to clean up your workspace. You can remove the Go cache with:
+go clean -cache
+- Evaluation
+I, of course, try all these suggestion from Git and Stackoverflow. But from the beginning, project has go.mod already so non of this solutions work for me but I save it for future if anyone need it
+
